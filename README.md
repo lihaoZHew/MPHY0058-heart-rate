@@ -3,6 +3,7 @@
 Estimating heart rate from (A) an optical sensor signal and (B) a phone-camera video of a finger, using Python.
 
 ## Team
+
 | Name | GitHub | Role |
 |---|---|---|
 | Haozhe Li | @lihaoZHew | Repository owner, Part A code |
@@ -12,19 +13,32 @@ Estimating heart rate from (A) an optical sensor signal and (B) a phone-camera v
 | Xiaoan Shi | @SeanS1026 | Introduction, discussion, references |
 
 ## Project structure
-- `heart_rate.ipynb` – all analysis code
-- `report.pdf` – written report
-- `data/` – input data
+
+- `heart_rate.ipynb` – analysis code and saved outputs for Parts A and B
+- `report.docx` – written report (Word source)
+- `data/heart_beat_signal.csv` – supplied optical sensor data for Part A
+- `data/partA_*.csv`, `data/partB_*.csv` – generated numerical results
 - `figures/` – generated plots
+- `data/video_of_finger.MOV` – required Part B input, downloaded separately and excluded from Git
 
-## Unpacking the submission
+## Getting the repository and input data
 
-1. Extract `MPHY0058_Group_Coursework.zip`.
-2. Extract `data_and_figures.zip` into the same directory as `heart_rate.ipynb`.
-   The `data/` and `figures/` folders should sit beside the notebook. The
-   original video and sensor CSV are included.
+```bash
+git clone https://github.com/lihaoZHew/MPHY0058-heart-rate.git
+cd MPHY0058-heart-rate
+```
+
+Alternatively, download and extract the repository using GitHub's **Code → Download ZIP**.
+
+The sensor CSV, saved notebook outputs, result CSVs and figures are included.
+The original video is excluded by `.gitignore` because of its size (approximately
+118 MB). Download `video_of_finger.MOV` from the module's Moodle coursework
+materials and place it in `data/`, keeping the filename exactly as shown.
+Part A can run without the video; rerunning Part B requires it. Saved Part B
+outputs can still be viewed without downloading the video.
 
 ## Environment
+
 The project documents the following reference environment:
 
 | Package | Version |
@@ -39,13 +53,14 @@ The project documents the following reference environment:
 Install with:
 
 ```bash
-pip install numpy==2.3.5 pandas==2.3.3 scipy==1.16.3 matplotlib==3.10.6 opencv-python==5.0.0.93 jupyter
+python -m pip install numpy==2.3.5 pandas==2.3.3 scipy==1.16.3 matplotlib==3.10.6 opencv-python==5.0.0.93 jupyter
 ```
 
 The video is read with OpenCV's **FFmpeg** backend (`cv2.CAP_FFMPEG`), which the standard `opencv-python` wheels include. Different backends decode the same file to different grayscale values, so the notebook fixes the backend and prints its name and the OpenCV version in section B.1.
 
 ## How to run
-1. Start Jupyter in the directory containing `heart_rate.ipynb`.
+
+1. After installing the dependencies and adding the video, run `jupyter notebook` from the repository directory containing `heart_rate.ipynb`. Select a kernel using the environment in which the dependencies were installed.
 2. Open `heart_rate.ipynb` and choose **Restart & Run All**. Part B depends on the earlier imports, HR_BAND, and the Preparation for Part B cell, so the cells must run in order.
 3. Figures are written to `figures/` and numerical results to `data/` (`partA_*.csv`, `partB_*.csv`).
 
